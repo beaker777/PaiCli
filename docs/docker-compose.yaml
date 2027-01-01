@@ -1,0 +1,23 @@
+services:
+  searxng:
+    image: docker.io/searxng/searxng:latest
+    container_name: searxng
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8888:8080"
+    volumes:
+      # 需读写挂载（entrypoint 启动时会检查并初始化 /etc/searxng 下文件）
+      - ./searxng:/etc/searxng:rw
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8888/
+      # 如果本机开了代理用于访问 Google / DuckDuckGo 等上游引擎，可取消下面两行注释并改成你的代理端口
+      # - HTTP_PROXY=http://host.docker.internal:7890
+      # - HTTPS_PROXY=http://host.docker.internal:7890
+      # - NO_PROXY=localhost,127.0.0.1
+    networks:
+      - pai_cli
+
+networks:
+  pai_cli:
+    name: pai_cli
+    driver: bridge

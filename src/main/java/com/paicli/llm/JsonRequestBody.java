@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import okhttp3.MediaType;
 import okhttp3.RequestBody;
 import okio.BufferedSink;
+import org.eclipse.jgit.util.io.TeeInputStream;
 
 import java.io.IOException;
 import java.io.OutputStream;

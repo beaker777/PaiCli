@@ -46,6 +46,7 @@ public class NetworkPolicy {
         if (url == null || url.isBlank()) {
             return "URL 不能为空";
         }
+
         URI uri;
         try {
             uri = URI.create(url.trim());
@@ -57,6 +58,7 @@ public class NetworkPolicy {
         if (scheme == null) {
             return "URL 缺少 scheme（需 http 或 https）";
         }
+
         scheme = scheme.toLowerCase(Locale.ROOT);
         if (!ALLOWED_SCHEMES.contains(scheme)) {
             return "禁止的 scheme: " + scheme + "（仅允许 http、https）";

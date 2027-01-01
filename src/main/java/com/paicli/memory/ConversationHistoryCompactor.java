@@ -339,6 +339,7 @@ public class ConversationHistoryCompactor {
         for (int i = 0; i < systemEnd; i++) {
             rebuilt.add(history.get(i));
         }
+
         Set<String> removedSkills = new LinkedHashSet<>();
         history.subList(systemEnd, splitIdx)
                 .forEach(message -> removedSkills.addAll(InternalUserMessages.skillNames(message)));

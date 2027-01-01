@@ -206,7 +206,9 @@ final class ModelCommands {
 
     static LlmClient switchModel(PaiCliConfig config, Main.ModelSelection target) throws IOException {
         LlmClient client = LlmClientFactory.create(target.provider(), target.model(), config);
+
         if (client == null) throw new IllegalArgumentException("未配置 " + target.provider() + " 的 API Key 或不支持该供应商");
+
         PaiCliConfig.ProviderConfig previous = config.getProviders().get(target.provider());
         String previousModel = previous == null ? null : previous.getModel();
         String previousDefault = config.getDefaultProvider();

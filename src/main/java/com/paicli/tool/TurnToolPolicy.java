@@ -148,6 +148,7 @@ public final class TurnToolPolicy {
         // 漏判的代价是模型多一次只读搜索，而不是正常任务因为缺工具静默失败
         this.headlineOnly = !explicitTask && looksLikeHeadlineOnly(headlineInput);
         this.webForbidden = explicitNoWeb || headlineOnly || looksLikeLocalTextTransform(input);
+
         this.browserIntent = detectBrowserIntent(input);
         this.browserTabManagementRequested = BROWSER_TAB_REQUEST.matcher(input).find();
         this.existingBrowserContextRequested = EXISTING_BROWSER_CONTEXT.matcher(input).find()
@@ -155,7 +156,9 @@ public final class TurnToolPolicy {
         this.explicitBrowserConnectRequested = BROWSER_CONNECT_REQUEST.matcher(input).find();
         this.explicitBrowserDisconnectRequested = BROWSER_DISCONNECT_REQUEST.matcher(input).find();
         this.explicitBrowserStatusRequested = BROWSER_STATUS_REQUEST.matcher(input).find();
+
         this.explicitMemoryRequested = ExplicitMemoryHints.hasExplicitRememberIntent(input);
+
         this.browserLeaseCoordinator = new BrowserLeaseCoordinator();
         this.sharedBrowserConnected.set(sharedBrowserSession);
         this.agentOwnedBrowserPage.set(sharedBrowserSession && agentOwnedCurrentPage);

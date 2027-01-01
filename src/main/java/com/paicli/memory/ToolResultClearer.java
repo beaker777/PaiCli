@@ -76,6 +76,7 @@ public final class ToolResultClearer {
     /** 达到清理阈值时原地替换旧工具结果；未启用或未达阈值时不做任何修改。 */
     public Result clearIfNeeded(List<LlmClient.Message> history, int compactionTriggerTokens) {
         if (!config.enabled() || history == null || history.isEmpty()) return Result.none();
+
         int trigger = triggerTokens(compactionTriggerTokens);
         if (trigger <= 0) return Result.none();
         int before = TokenBudget.estimateMessagesTokens(history);

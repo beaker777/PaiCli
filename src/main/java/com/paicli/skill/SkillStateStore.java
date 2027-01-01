@@ -64,6 +64,7 @@ public final class SkillStateStore {
         if (skillMdPath == null || sha256 == null) {
             return false;
         }
+
         String path = skillMdPath.toAbsolutePath().normalize().toString();
         for (JsonNode entry : readRoot().path(TRUSTED_PROJECT_SKILLS)) {
             if (path.equals(entry.path("path").asText()) && sha256.equals(entry.path("sha256").asText())) {

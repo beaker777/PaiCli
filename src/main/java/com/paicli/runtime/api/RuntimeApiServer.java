@@ -86,6 +86,7 @@ public class RuntimeApiServer implements AutoCloseable {
             writeJson(exchange, 404, "{\"error\":\"thread_not_found\"}");
             return;
         }
+
         JsonNode body = MAPPER.readTree(exchange.getRequestBody());
         String input = body.path("input").asText("");
         if (input.isBlank()) {
@@ -117,6 +118,7 @@ public class RuntimeApiServer implements AutoCloseable {
             writeJson(exchange, 404, "{\"error\":\"thread_not_found\"}");
             return;
         }
+
         long after = parseAfter(exchange.getRequestURI().getQuery());
         List<RuntimeEvent> events = store.events(threadId, after);
         byte[] body = formatSse(events).getBytes(StandardCharsets.UTF_8);

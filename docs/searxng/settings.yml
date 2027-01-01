@@ -1,0 +1,14 @@
+# 继承 SearXNG 官方默认配置，只覆盖 PaiCLI 必需的几项
+use_default_settings: true
+
+server:
+  # 本地自用随机密钥，可自行替换（例如 openssl rand -hex 32）
+  secret_key: "b7c4e91f82a34d609e5f1c2a8b7d4e903a6c1f5d8e2b9a476c0d3f8e1a5b2c94"
+  # 单机自用关闭限流器，无需额外部署 Redis/Valkey
+  limiter: false
+
+search:
+  # 必须显式开启 json，否则 PaiCLI 请求 /search?format=json 会返回 HTTP 403
+  formats:
+    - html
+    - json

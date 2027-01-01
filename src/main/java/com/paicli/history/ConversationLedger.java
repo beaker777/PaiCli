@@ -27,16 +27,14 @@ import java.util.UUID;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * Append-only ledger for the original LLM messages produced during one PaiCLI session.
+ * 用于在单次 PaiCLI 会话中只追加记录原始大模型消息的流水记录类。
  *
- * <p>The mutable {@code conversationHistory} lists used by Agent implementations are
- * delivery views: image pruning, {@code /clear}, and context compaction may replace or
- * remove entries from those lists. This ledger is deliberately independent from those
- * views and only ever appends JSONL records.
+ * <p>各个 Agent 实现里维护的、可修改的 conversationHistory 列表，
+ * 只是“发给模型的当前视图”：裁剪图片、执行 /clear 清空、或者做上下文压缩时，都可能会替换或删掉里面的条目。
+ * 这个记录类刻意和那些内存视图分开，永远只往文件里追加 JSONL 记录。
  *
- * <p>Raw records may contain complete prompts, tool arguments/results, reasoning text,
- * and image payloads. The default directory and file permissions are therefore restricted
- * to the current user on POSIX file systems.
+ * <p>原始记录里可能包含完整的提示词、工具参数和结果、模型思考内容以及图片数据。
+ * 因此，在 POSIX 文件系统（如 macOS、Linux）上，默认会把目录和文件的访问权限限制为仅当前用户可见（目录 0700、文件 0600）
  */
 public final class ConversationLedger {
     private static final Logger log = LoggerFactory.getLogger(ConversationLedger.class);
@@ -88,7 +86,7 @@ public final class ConversationLedger {
     }
 
     /**
-     * Opens a new session ledger below {@code ~/.paicli/history/raw/}.
+     * 在 ~/.paicli/history/raw/ 目录下新建并打开一份新的会话记录文件。
      */
     public static ConversationLedger openDefault(Path userHome) throws IOException {
         Objects.requireNonNull(userHome, "userHome");
@@ -96,8 +94,8 @@ public final class ConversationLedger {
     }
 
     /**
-     * Opens a new ledger below {@code historyDirectory/raw/}. Exposed for tests and
-     * alternate front ends that want to control the session identifier.
+     * 在 historyDirectory/raw/ 目录下新建并打开一份会话记录。
+     * 对外暴露给单元测试，以及需要自己控制会话 ID 的其他前端入口使用。
      */
     public static ConversationLedger open(Path historyDirectory, String sessionId) throws IOException {
         Objects.requireNonNull(historyDirectory, "historyDirectory");
@@ -114,9 +112,6 @@ public final class ConversationLedger {
                 nextSequence(file));
     }
 
-    /**
-     * No-op ledger used by unit tests and entry points that have not attached persistence.
-     */
     public static ConversationLedger disabled() {
         return DISABLED;
     }

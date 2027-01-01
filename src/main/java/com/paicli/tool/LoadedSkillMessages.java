@@ -68,6 +68,7 @@ public final class LoadedSkillMessages {
         int budgetChars = budgetChars();
         Map<String, String> sections = new LinkedHashMap<>();
         List<ToolRegistry.ToolExecutionResult> rewritten = new ArrayList<>(results.size());
+
         for (ToolRegistry.ToolExecutionResult result : results) {
             Skill skill = injectableSkill(result, registry);
             if (skill == null) {

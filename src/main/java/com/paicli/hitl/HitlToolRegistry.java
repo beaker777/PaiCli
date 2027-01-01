@@ -53,14 +53,17 @@ public class HitlToolRegistry extends ToolRegistry {
         boolean needsApproval = hitlHandler.isEnabled()
                 ? ApprovalPolicy.requiresApproval(name)
                 : hitlHandler.isHighRiskConfirmationEnabled() && ApprovalPolicy.requiresConfirmationByDefault(name);
+
         // 参数不合法的调用注定失败：不弹确认框、不调审查模型、不计入 auto 连续被拦次数，直接走执行路径拿到校验错误
         if (!needsApproval || argumentError(name, argumentsJson) != null) {
             return super.doExecuteTool(name, argumentsJson);
         }
+
         BrowserCheckResult browserCheck = checkBrowserTool(name, argumentsJson, true);
         if (browserCheck.blocked()) {
             return super.doExecuteTool(name, argumentsJson);
         }
+
         String sensitiveNotice = browserCheck.requiresPerCallApproval() ? browserCheck.sensitiveNotice() : null;
         if (sensitiveNotice == null) {
             String mcpServer = ApprovalPolicy.mcpServerName(name);
@@ -68,6 +71,7 @@ public class HitlToolRegistry extends ToolRegistry {
                 return super.doExecuteTool(name, argumentsJson);
             }
         }
+
         if (inAutoMode()) {
             return executeInAutoMode(name, argumentsJson, sensitiveNotice);
         }
@@ -82,6 +86,7 @@ public class HitlToolRegistry extends ToolRegistry {
     private ToolOutput executeInAutoMode(String name, String argumentsJson, String sensitiveNotice) {
         long start = System.nanoTime();
         String reason;
+
         if (sensitiveNotice != null) {
             reason = "敏感页面上的改写操作需要人工逐次确认";
         } else if (AUTO_REVIEWED_TOOLS.contains(name)) {

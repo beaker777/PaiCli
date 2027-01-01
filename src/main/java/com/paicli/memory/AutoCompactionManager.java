@@ -63,14 +63,20 @@ public class AutoCompactionManager {
      */
     public Result compactIfNeeded(List<LlmClient.Message> history, int triggerTokens) {
         if (triggerTokens <= 0) return Result.none();
+
+        // 判断是否需要清除工具调用结果
         int cleared = toolResultClearer.clearIfNeeded(history, triggerTokens).clearedCount();
+
+        // 如果清理后小于阈值, 直接返回
         sessionMemoryCompactor.prepareIfNeeded(history, triggerTokens);
         if (TokenBudget.estimateMessagesTokens(history) < triggerTokens) {
             return cleared > 0 ? new Result(false, Strategy.TOOL_RESULT_CLEARING, cleared) : Result.none();
         }
+
         if (sessionMemoryCompactor.compactIfReady(history, triggerTokens)) {
             return new Result(true, Strategy.SESSION_MEMORY, cleared);
         }
+
         boolean compacted = fullCompactor.compactIfNeeded(history, triggerTokens);
         if (compacted) {
             sessionMemoryCompactor.clear(history);

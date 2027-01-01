@@ -149,6 +149,7 @@ public class McpServerManager implements AutoCloseable {
                     Thread.currentThread().interrupt();
                     printStartupTimeout(targets, progressOut, maxWait);
                 } catch (Exception e) {
+                    // 包装成非受检异常
                     all.join();
                 }
             }
